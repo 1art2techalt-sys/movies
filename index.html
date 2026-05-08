@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movies Hub</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        body { background: radial-gradient(circle at top, #1a1a1a 0%, #000 100%); }
+
+        /* --- Top Navigation --- */
+        .header-nav {
+            width: 90%;
+            max-width: 900px;
+            display: flex;
+            justify-content: flex-start;
+            padding-top: 30px;
+        }
+
+        .back-home-link {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            padding: 8px 15px;
+            border: 1px solid #ffffff;
+            border-radius: 20px;
+            transition: 0.3s;
+            opacity: 0.6;
+        }
+
+        .back-home-link:hover {
+            opacity: 1;
+            background: #ffffff;
+            color: #000;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 900px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .main-header {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            background: linear-gradient(#fff, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dashboard-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 350px;
+            padding: 30px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .movies-col { background: rgba(60, 10, 10, 0.4); border: 1px solid rgba(231, 76, 60, 0.3); }
+        .movie-btn { background: #c0392b; color: white; border: none; padding: 16px; font-weight: 900; border-radius: 12px; cursor: pointer; text-transform: uppercase; transition: 0.3s; text-decoration: none; display: block; width: 100%; }
+        .movie-btn:hover { background: #e74c3c; box-shadow: 0 0 20px rgba(231, 76, 60, 0.4); }
+    </style>
+</head>
+<body>
+
+    <div class="header-nav">
+        <a href="https://realhome-74e.pages.dev/" class="back-home-link">← Home</a>
+    </div>
+
+    <div class="wrapper">
+        <h1 class="main-header">Movies</h1>
+        <div class="dashboard-grid">
+            
+            <div class="column movies-col">
+                <h2 style="color: #e74c3c; margin-bottom: 15px;">Collection</h2>
+                
+                <!-- Same Tab Launch -->
+                <button class="movie-btn" onclick="launchVyla()">Vyla</button>
+                
+                <!-- Regular New Tab Launches -->
+                <button class="movie-btn" onclick="window.open('https://Bflixz.org', '_blank')">Bflixz</button>
+                <button class="movie-btn" onclick="window.open('https://pluto.tv/', '_blank')">Pluto TV</button>
+                <button class="movie-btn" onclick="window.open('https://app.plex.tv/desktop/#!/', '_blank')">Plex</button>
+                <button class="movie-btn" onclick="window.open('https://watch.sling.com/dashboard/home', '_blank')">Sling TV</button>
+                <button class="movie-btn" onclick="window.open('https://play.xumo.com/free-movies', '_blank')">Xumo Play</button>
+                <button class="movie-btn" onclick="window.open('https://therokuchannel.roku.com/browse/free-movies-and-tv', '_blank')">The Roku Channel</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function launchVyla() {
+            const currentURL = window.location.href; 
+            const content = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Vyla</title>
+                    <style>
+                        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: #000; font-family: sans-serif; }
+                        iframe { border: none; width: 100%; height: 100%; }
+                        .back-btn {
+                            position: fixed; top: 15px; left: 15px;
+                            padding: 8px 16px; background: rgba(0, 0, 0, 0.6);
+                            color: white; border: 1px solid rgba(255, 255, 255, 0.3);
+                            border-radius: 20px; cursor: pointer; z-index: 99999;
+                            font-weight: bold; text-decoration: none; backdrop-filter: blur(5px);
+                            font-size: 13px; transition: 0.2s;
+                        }
+                        .back-btn:hover { background: #fff; color: #000; }
+                    </style>
+                </head>
+                <body>
+                    <a href="${currentURL}" class="back-btn">← Back</a>
+                    <iframe src="https://vyla.pages.dev"></iframe>
+                    <script>
+                        window.addEventListener('keydown', function(e) {
+                            if (e.key.toLowerCase() === 'q') window.location.replace('https://classroom.google.com');
+                        });
+                    <\/script>
+                </body>
+                </html>`;
+            
+            document.open();
+            document.write(content);
+            document.close();
+        }
+
+        window.addEventListener('keydown', function(e) {
+            if (e.key.toLowerCase() === 'q') window.location.href = 'https://classroom.google.com';
+        });
+    </script>
+</body>
+</html>
